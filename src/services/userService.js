@@ -6,12 +6,17 @@ import { SECRET_JWT } from '../../config.js';
 
 
 export const createUserService = async (dataUser) => {
-    if(!dataUser.email || !dataUser.password){
+    const normalizedEmail = dataUser.email.trim().toLowerCase();
+    if(!dataUser.username.trim().toLowerCase()){
+        const err = new Error('A username is required');
+        err.statusCode = 400;
+        throw err;
+    }
+    if(!normalizedEmail || !dataUser.password){
         const err = new Error('Both a password and a email are required to create a user');
         err.statusCode = 400;
         throw err;
     }
-    const normalizedEmail = dataUser.email.trim().toLowerCase();
     const userExist = await User.findOne({ email: normalizedEmail });
     if(userExist){
         const err = new Error('The user already exists');

@@ -25,4 +25,4 @@ export const loginUser = async (req, res, next) => {
     }
 }
 
-/*Un controlador gestiona las respuestas res.cookie y res.status, es su trabajo mandar la cookie no es trabajo del service*/
+/*Un controlador gestiona las respuestas res.cookie y res.status, es su trabajo mandar la cookie. No es trabajo del service*/

@@ -8,6 +8,7 @@ const userSchema = new Schema({
     // _id: ObjectId,
     username: {
         type: String,
+        required: [true, "Name is required"],
         maxlength: [24, 'The name must not exceed 24 characters'],
         trim:true
     },
